@@ -56,21 +56,9 @@ to `.git/info/exclude`, and merges the guard hooks from the harness entry
 they run from the install folder. `drover setup fix` finishes an upgrade from an older
 copying install with no question (backup in `.claude/drover/backup/`).
 
-```
-bin/drover                 the entry point
-lib/                       runner, card, gate, preflight, status, setup, config, ...
-harnesses/claude.json      worker command, model flag, skill folders, hooks, usage probe, permissions
-hooks/                     guard hooks + cleanup-wt.py, wired per harness
-skills/<all nine>/
-workflows/                 ui-refine-loop.js (the standalone ui-refine-loop skill)
-```
+## Card routing
 
-## Board shape (v3.0.0)
-
-Columns are always Backlog · Ready · Building · QA · Review · Blocked · Done — no Skipped, no
-per-board `variant`. Labels `qa` · `bug` · `feature` route cards: `qa` skips Building, everything
-else (and no label) is built. Change routing in `lib/drover-run.sh` (`card_lane`) and
-`run.md` → "Lanes and label routing" together.
+Change routing in `lib/drover-run.sh` (`card_lane`) and `run.md` → "Lanes and label routing" together.
 
 Skills call the dispatcher scripts as `drover <command>`; a headless worker's permissions
 (`harnesses/claude.json`) must cover every command a role's rules name (`tests/test_harness_permissions.py`).
@@ -81,13 +69,7 @@ Commits, PR bodies, tickets and comments in this repo follow
 `skills/drover/references/writing-standard.md`, the same standard drover writes into
 every project it is installed in.
 
-| Thing | Format |
-|---|---|
-| Commit | this repo's `commit_style` is conventional: `<type>(<scope>): subject` + short bullets (feat · fix · chore · refactor · test · perf · docs · ci · ui · security · revert · wip); no emoji, no attribution lines |
-| PR body | marker blocks, one owner each: status · problem · solution · ac · history · visual · risk |
-| Ticket | Problem · Context · Fix · Acceptance Criteria · Risk · Blocked by (+ Evidence for bugs) |
-| Comment | `[role] [label] status` · Did · Done · Not done · Next · ≤ 8 lines |
-| PR author notes | Purpose · What changed · Why it matters, in native file/inline review comments; follow `skills/drover/references/pr-author-notes.md` |
+This repo's `commit_style` is conventional.
 
 - NEVER rewrite a whole PR body: `lib/drover-pr-body.sh` rewrites one block.
 - ALWAYS change a format in `writing-standard.md` first, then the templates and `tests/test_writing_format.py`.
